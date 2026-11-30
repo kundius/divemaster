@@ -121,7 +121,7 @@
   z-index: 20;
   left: 14px;
   top: 20px;
-  align-items: center;
+  align-items: flex-start;
   gap: 8px;
   width: 40px;
 
@@ -133,45 +133,57 @@
   }
 }
 
+.outOfStock {
+  background: #ff8a00;
+  font-size: 10px;
+  line-height: 1;
+  border-radius: 2px;
+  text-transform: uppercase;
+  color: #ffffff;
+  font-weight: 700;
+  text-align: center;
+  width: min-content;
+  padding: 2px 6px;
+  transform: skewY(-15deg);
+
+  @media (--max-md) {
+    font-size: 8px;
+  }
+}
+
 .hit {
   background: #f5be5f;
   font-size: 12px;
-  line-height: 16px;
+  line-height: 1;
   border-radius: 2px;
   text-transform: uppercase;
   color: #000000;
   font-weight: 700;
   text-align: center;
-  height: 16px;
-  width: 40px;
+  width: min-content;
+  padding: 2px 6px;
   transform: skewY(-15deg);
 
   @media (--max-md) {
-    height: 12px;
-    line-height: 12px;
-    font-size: 10px;
-    width: 30px;
+    font-size: 9px;
   }
 }
 
 .new {
   background: #42cff5;
   font-size: 12px;
-  line-height: 16px;
+  line-height: 1;
   border-radius: 2px;
   text-transform: uppercase;
   color: #000000;
   font-weight: 700;
   text-align: center;
-  height: 16px;
-  width: 40px;
+  width: min-content;
+  padding: 2px 6px;
   transform: skewY(-15deg);
 
   @media (--max-md) {
-    height: 12px;
-    line-height: 12px;
-    font-size: 10px;
-    width: 30px;
+    font-size: 9px;
   }
 }
 

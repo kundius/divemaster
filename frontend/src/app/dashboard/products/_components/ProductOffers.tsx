@@ -81,6 +81,7 @@ export function ProductOffers({ productId, properties }: ProductOffersProps) {
               )
             })}
             <TableHead>Цена</TableHead>
+            <TableHead>Кол-во</TableHead>
             <TableHead></TableHead>
           </TableRow>
         </TableHeader>
@@ -110,6 +111,7 @@ export function ProductOffers({ productId, properties }: ProductOffersProps) {
                 )
               })}
               <TableCell>{offer.price}</TableCell>
+              <TableCell>{offer.quantity}</TableCell>
               <TableCell className="w-0">
                 <div className="flex gap-2">
                   <ProductOffersUpdateDialog

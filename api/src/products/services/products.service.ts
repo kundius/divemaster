@@ -175,13 +175,17 @@ export class ProductsService implements OnModuleInit {
       where.id = filterIds.length > 0 ? In(filterIds) : IsNull()
     }
 
+    const order: FindOptionsOrder<Product> = {
+      // товары, у которых есть офферы, но все с нулевым остатком, всегда в конце
+      outOfStock: 'ASC',
+      [dto.sort]: dto.dir
+    }
+
     const [rows, total] = await this.productRepository.findAndCount({
       where,
       take: dto.take,
       skip: dto.skip,
-      order: {
-        [dto.sort]: dto.dir
-      },
+      order,
       relations: {
         brand: true,
         categories: true
@@ -543,14 +547,17 @@ export class ProductsService implements OnModuleInit {
   }
 
   async updateMinPrice(productId: number) {
-    const minPrice = await this.offerRepository
+    const stats = await this.offerRepository
       .createQueryBuilder('offer')
       .select('MIN(offer.price)', 'min')
+      .addSelect('COUNT(*)', 'total')
+      .addSelect('SUM(offer.quantity > 0)', 'inStock')
       .where('offer.productId = :id', { id: productId })
       .getRawOne()
 
     await this.productRepository.update(productId, {
-      minPrice: minPrice?.min || null
+      minPrice: stats?.min || null,
+      outOfStock: Number(stats?.total) > 0 && Number(stats?.inStock) === 0
     })
   }
 
@@ -582,6 +589,7 @@ export class ProductsService implements OnModuleInit {
     const offer = this.offerRepository.create({
       productId,
       price: dto.price,
+      quantity: dto.quantity ?? 0,
       title: dto.title
     })
 
@@ -632,6 +640,9 @@ export class ProductsService implements OnModuleInit {
 
     offer.price = dto.price
     offer.title = dto.title
+    if (typeof dto.quantity !== 'undefined') {
+      offer.quantity = dto.quantity
+    }
 
     await this.offerRepository.save(offer)
 

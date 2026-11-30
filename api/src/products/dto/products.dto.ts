@@ -6,10 +6,12 @@ import {
   IsArray,
   IsBoolean,
   IsEnum,
+  IsInt,
   IsNumber,
   IsObject,
   IsOptional,
-  IsString
+  IsString,
+  Min
 } from 'class-validator'
 import { Product } from '../entities/product.entity'
 import { ParseObject } from '@/lib/parse-object'
@@ -144,10 +146,6 @@ export class CreateProductDto {
   @IsBoolean()
   favorite: boolean
 
-  @Type(() => ParseBoolean)
-  @IsBoolean()
-  inStock: boolean
-
   @Type(() => Number)
   @IsNumber()
   @IsOptional()
@@ -168,6 +166,12 @@ export class CreateOfferDto {
   @IsNumber()
   price: number
 
+  @Type(() => Number)
+  @IsInt()
+  @Min(0)
+  @IsOptional()
+  quantity?: number
+
   @ParseObject()
   @IsObject()
   options: Record<string, string>
@@ -182,6 +186,12 @@ export class UpdateOfferDto {
   @Type(() => Number)
   @IsNumber()
   price: number
+
+  @Type(() => Number)
+  @IsInt()
+  @Min(0)
+  @IsOptional()
+  quantity?: number
 
   @ParseObject()
   @IsObject()

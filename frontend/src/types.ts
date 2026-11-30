@@ -215,6 +215,7 @@ export interface OfferEntity {
   id: number
   title: string | null
   price: number
+  quantity: number
   productId: number
   product?: ProductEntity
   options?: OfferOptionEntity[]
@@ -301,7 +302,6 @@ export interface ProductEntity {
   active: boolean
   recent: boolean
   favorite: boolean
-  inStock: boolean
   images?: ProductImageEntity[]
   categories?: CategoryEntity[]
   descriptions?: ProductDescription[]

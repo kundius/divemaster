@@ -3,6 +3,7 @@
 import { colorsObject } from '@/lib/colors'
 import { cn, getFileUrl } from '@/lib/utils'
 import { useProductStore } from '@/providers/product-store-provider'
+import { isProductOutOfStock } from '@/stores/product-store'
 import Image from 'next/image'
 import Link from 'next/link'
 import { useMemo, useRef, useState } from 'react'
@@ -38,6 +39,7 @@ export function ProductCard() {
 
   const price = productStore.displayPrice(productStore.offer)
   const oldPrice = productStore.displayOldPrice(productStore.offer)
+  const outOfStock = isProductOutOfStock(productStore.product)
 
   const handleMouseEnter = () => {
     if (showGalleryTimer.current) {
@@ -64,6 +66,7 @@ export function ProductCard() {
   return (
     <div className={styles.root} onMouseEnter={handleMouseEnter} onMouseLeave={handleMouseLeave}>
       <div className={styles.meta}>
+        {outOfStock && <div className={styles.outOfStock}>Нет в наличии</div>}
         {productStore.product.favorite && <div className={styles.hit}>Хит</div>}
         {productStore.product.recent && <div className={styles.new}>New!</div>}
         {productStore.product.priceDecrease && (

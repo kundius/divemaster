@@ -25,8 +25,7 @@ export function ProductCreate() {
       brandId: null,
       active: true,
       recent: false,
-      favorite: false,
-      inStock: false
+      favorite: false
     }
   })
 

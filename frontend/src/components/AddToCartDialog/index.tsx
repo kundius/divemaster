@@ -17,6 +17,7 @@ import { apiPost } from '@/lib/api'
 import { cn, getFileUrl } from '@/lib/utils'
 import { useProductStore } from '@/providers/product-store-provider'
 import { useCartStore } from '@/providers/cart-store-provider'
+import { isOfferOutOfStock } from '@/stores/product-store'
 
 import css from './index.module.css'
 import { PrimaryButton, PrimaryButtonArrow, PrimaryButtonSpinner } from '../PrimaryButton'
@@ -52,6 +53,9 @@ export function AddToCartDialog({
   }, [productStore.product])
 
   const addHandler = () => {
+    if (isOfferOutOfStock(productStore.offer)) {
+      return
+    }
     addToCart({
       id: productStore.product.id,
       options: productStore.selected
@@ -65,6 +69,9 @@ export function AddToCartDialog({
 
   // Если выбрано предложение и нет опций для выбора то сразу добавляем в корзину
   if (!!productStore.offer && productStore.selectable.length === 0) {
+    if (isOfferOutOfStock(productStore.offer)) {
+      return <ProductBuyDialog title="Заказать от 1 дня">{requestButton}</ProductBuyDialog>
+    }
     return <Slot onClick={addHandler}>{children}</Slot>
   }
 
@@ -112,6 +119,11 @@ export function AddToCartDialog({
                 </div>
               )}
             </div>
+            {isOfferOutOfStock(productStore.offer) && (
+              <div className="text-[#ff8a00] text-sm font-semibold mt-1 max-md:text-xs">
+                Нет в наличии
+              </div>
+            )}
           </div>
         </div>
         <DialogFooter className="flex gap-2">
@@ -128,7 +140,7 @@ export function AddToCartDialog({
                 <SpriteIcon name="cart" size={19} className="mr-2 -ml-2" />
                 Выберите параметры
               </Button>
-            ) : productStore.offer ? (
+            ) : productStore.offer && !isOfferOutOfStock(productStore.offer) ? (
               <Button className="w-full" size="lg" onClick={addHandler} key="available">
                 <SpriteIcon name="cart" size={19} className="mr-2 -ml-2" />В корзину
               </Button>

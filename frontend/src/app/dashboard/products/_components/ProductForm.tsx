@@ -20,8 +20,7 @@ export const ProductFormSchema = z.object({
   rank: z.number().nullable(),
   active: z.boolean(),
   recent: z.boolean(),
-  favorite: z.boolean(),
-  inStock: z.boolean()
+  favorite: z.boolean()
 })
 
 export type ProductFormFields = z.infer<typeof ProductFormSchema>
@@ -179,21 +178,6 @@ export function ProductForm() {
           render={({ field }) => (
             <FormItem>
               <FormLabel>Новый</FormLabel>
-              <FormControl>
-                <div className="w-full">
-                  <Switch checked={field.value} onCheckedChange={field.onChange} />
-                </div>
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
-        <FormField
-          control={form.control}
-          name="inStock"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel>В наличии</FormLabel>
               <FormControl>
                 <div className="w-full">
                   <Switch checked={field.value} onCheckedChange={field.onChange} />

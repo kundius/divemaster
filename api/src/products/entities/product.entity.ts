@@ -61,8 +61,9 @@ export class Product {
   @Column({ default: true })
   active: boolean = true
 
-  @Column({ default: true })
-  inStock: boolean = true
+  // вычисляемый флаг: у товара есть офферы, но ни у одного нет остатка
+  @Column({ default: false })
+  outOfStock: boolean = false
 
   @Column({ default: false })
   recent: boolean = false

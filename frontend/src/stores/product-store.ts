@@ -29,6 +29,12 @@ export type ProductStore = ProductState & ProductActions
 
 export const SELECTABLE_PROPERTY_TYPES = [PropertyType.COMBOCOLORS, PropertyType.COMBOOPTIONS]
 
+export const isOfferOutOfStock = (offer?: OfferEntity | null) =>
+  !!offer && (offer.quantity ?? 0) <= 0
+
+export const isProductOutOfStock = (product: ProductEntity) =>
+  !!product.offers?.length && product.offers.every((offer) => (offer.quantity ?? 0) <= 0)
+
 function applyDecrease(value: number, decrease: number) {
   return value * (decrease / 100) + value
 }

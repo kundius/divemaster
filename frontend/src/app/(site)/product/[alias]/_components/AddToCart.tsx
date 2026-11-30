@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import { useCartStore } from '@/providers/cart-store-provider'
 import { useProductStore } from '@/providers/product-store-provider'
+import { isOfferOutOfStock } from '@/stores/product-store'
 import { PropertyType } from '@/types'
 
 import styles from './AddToCart.module.css'
@@ -28,6 +29,9 @@ export function AddToCart() {
   })
 
   const addHandler = () => {
+    if (isOfferOutOfStock(productStore.offer)) {
+      return
+    }
     addToCart({
       id: productStore.product.id,
       options: productStore.selected
@@ -36,6 +40,7 @@ export function AddToCart() {
 
   const price = productStore.displayPrice(productStore.offer)
   const oldPrice = productStore.displayOldPrice(productStore.offer)
+  const outOfStock = isOfferOutOfStock(productStore.offer)
 
   return (
     <div ref={wrapperRef} itemProp="offers" itemScope itemType="https://schema.org/Offer">
@@ -43,7 +48,10 @@ export function AddToCart() {
       {productStore.offer ? (
         <>
           <meta itemProp="price" content={productStore.offer.price.toFixed(2)} />
-          <link itemProp="availability" href="https://schema.org/InStock" />
+          <link
+            itemProp="availability"
+            href={outOfStock ? 'https://schema.org/OutOfStock' : 'https://schema.org/InStock'}
+          />
         </>
       ) : (
         <>
@@ -79,19 +87,21 @@ export function AddToCart() {
         </div>
       )}
 
+      {outOfStock && <div className={styles.outOfStock}>Нет в наличии</div>}
+
       {/*
       Если все параметры выбраны, то показать неактивную кнопку "Выберите параметры".
       Если найден оффер, то показать активную кнопку "В корзину".
       Если оффер не найден, то показать кнопку "Заказать".
       */}
 
-      <div className="flex items-center gap-2 mt-12 max-md:gap-4">
+      <div className={cn('flex items-center gap-2 max-md:gap-4', outOfStock ? 'mt-3' : 'mt-12')}>
         {!productStore.isAllOptionsSelected(productStore.selected) ? (
           <Button className="flex-grow px-4" size="lg" disabled key="available">
             <SpriteIcon name="cart" size={20} />
             Выберите параметры
           </Button>
-        ) : productStore.offer ? (
+        ) : productStore.offer && !outOfStock ? (
           <Button className="flex-grow px-4" size="lg" onClick={addHandler} key="available">
             <SpriteIcon name="cart" size={20} />В корзину
           </Button>
@@ -120,18 +130,27 @@ export function AddToCart() {
         data-float-menu={showFloatMenu}
       >
         <div className="flex flex-col flex-grow">
-          <AddToCartDialog
-            requestButton={
+          {outOfStock ? (
+            <ProductBuyDialog title="Заказать от 1 дня">
               <Button className="flex-grow h-9 text-sm" size="lg">
                 <SpriteIcon name="one-click" size={22} />
                 Заказать
               </Button>
-            }
-          >
-            <Button className="flex-grow h-9 text-sm" size="lg">
-              <SpriteIcon name="cart" size={20} />В корзину
-            </Button>
-          </AddToCartDialog>
+            </ProductBuyDialog>
+          ) : (
+            <AddToCartDialog
+              requestButton={
+                <Button className="flex-grow h-9 text-sm" size="lg">
+                  <SpriteIcon name="one-click" size={22} />
+                  Заказать
+                </Button>
+              }
+            >
+              <Button className="flex-grow h-9 text-sm" size="lg">
+                <SpriteIcon name="cart" size={20} />В корзину
+              </Button>
+            </AddToCartDialog>
+          )}
           <div className="text-xs text-center mt-0.5">В наличии на складе</div>
         </div>
         <div className="flex flex-col flex-grow">

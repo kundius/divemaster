@@ -102,6 +102,11 @@ const prepareOption = (value: string) => {
   return String(value).replace(/ё/g, 'е')
 }
 
+const parseQuantity = (value: unknown) => {
+  const quantity = Math.trunc(Number(value ?? 0))
+  return Number.isFinite(quantity) && quantity > 0 ? quantity : 0
+}
+
 @Injectable()
 export class SyncService {
   constructor(
@@ -317,6 +322,11 @@ export class SyncService {
           const rawOffers =
             offersData['КоммерческаяИнформация']['ПакетПредложений']['Предложения']['Предложение']
           for (const rawOffer of rawOffers) {
+            // пропустить предложения, помеченные как удаленные
+            if (rawOffer['Статус'] === 'Удален') {
+              continue
+            }
+
             const rawOfferId = rawOffer['Ид']
             const rawOfferProductId = rawOfferId.split('#')[0]
 
@@ -342,6 +352,7 @@ export class SyncService {
 
             const offer = {
               price: offerPrice,
+              quantity: parseQuantity(rawOffer['Количество']),
               remoteId: rawOfferId,
               name: rawOffer['Наименование'],
               options: {}
@@ -573,6 +584,7 @@ export class SyncService {
       const changedOfferIds: number[] = []
       let offers: {
         price: number
+        quantity: number
         remoteId: string
         name: string
         options: Record<string, string>
@@ -609,6 +621,7 @@ export class SyncService {
 
         offer.remoteId = offerData.remoteId // для обновления добавленных вручную офферов
         offer.price = offerData.price
+        offer.quantity = offerData.quantity ?? 0
 
         await this.offerRepository.save(offer)
 

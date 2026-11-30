@@ -26,8 +26,7 @@ export function ProductUpdate({ record }: ProductUpdateProps) {
       brandId: record.brandId || null,
       active: record.active,
       recent: record.recent,
-      favorite: record.favorite,
-      inStock: record.inStock
+      favorite: record.favorite
     }
   })
 

@@ -42,6 +42,7 @@ export interface ProductOffersUpdateDialogProps {
 
 interface Fields {
   price: string
+  quantity: string
   title: string
   options: Record<string, string | undefined>
 }
@@ -58,6 +59,7 @@ export function ProductOffersUpdateDialog({
   const form = useForm<Fields>({
     defaultValues: {
       price: String(offer.price),
+      quantity: String(offer.quantity ?? 0),
       title: offer.title || '',
       options: (offer.options || []).reduce(
         (previousValue, option) => ({
@@ -76,6 +78,7 @@ export function ProductOffersUpdateDialog({
       await apiPatch(`products/${productId}/offers/${offer.id}`, {
         title: data.title,
         price: Number(data.price),
+        quantity: Number(data.quantity),
         options: data.options
       })
       toast.success('Сохранено')
@@ -121,6 +124,30 @@ export function ProductOffersUpdateDialog({
                       <FormLabel className="text-right">Цена</FormLabel>
                       <FormControl className="col-span-3">
                         <Input type="number" {...field} />
+                      </FormControl>
+                    </FormItem>
+                    <div className="grid grid-cols-4 gap-4 mt-2">
+                      <div />
+                      <div className="col-span-3">
+                        <FormMessage />
+                      </div>
+                    </div>
+                  </div>
+                )}
+              />
+              <FormField
+                control={form.control}
+                rules={{
+                  required: 'Укажите количество',
+                  min: { value: 0, message: 'Количество не может быть отрицательным' }
+                }}
+                name="quantity"
+                render={({ field }) => (
+                  <div>
+                    <FormItem className="grid grid-cols-4 items-center gap-4 space-y-0">
+                      <FormLabel className="text-right">Количество</FormLabel>
+                      <FormControl className="col-span-3">
+                        <Input type="number" min={0} {...field} />
                       </FormControl>
                     </FormItem>
                     <div className="grid grid-cols-4 gap-4 mt-2">

@@ -17,6 +17,9 @@ export class Offer {
   @Column()
   price: number
 
+  @Column({ type: 'int', unsigned: true, default: 0 })
+  quantity: number = 0
+
   @Column({ default: 0 })
   rank: number = 0
 

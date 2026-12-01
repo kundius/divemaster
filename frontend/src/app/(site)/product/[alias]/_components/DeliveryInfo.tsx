@@ -17,7 +17,6 @@ export function DeliveryInfo() {
         <div className={styles.content}>
           <div className={styles.headline}>
             <div className={styles.title}>Самовывоз</div>
-            <div className={styles.action}>В наличии на складе</div>
           </div>
           <div className={styles.text}>Из магазина, пункта выдачи или постамата</div>
         </div>
@@ -35,11 +34,11 @@ export function DeliveryInfo() {
         <div className={styles.content}>
           <div className={styles.headline}>
             <div className={styles.title}>Доставка</div>
-            <Link href="/info/delivery" className={styles.action} target="_blank">
-              Варианты доставки
-            </Link>
           </div>
           <div className={styles.text}>Курьером до вашей двери</div>
+          <Link href="/info/delivery" className={styles.link} target="_blank">
+            Варианты доставки
+          </Link>
         </div>
       </div>
     </div>

@@ -34,11 +34,11 @@ export function DeliveryInfo() {
         <div className={styles.content}>
           <div className={styles.headline}>
             <div className={styles.title}>Доставка</div>
+            <Link href="/info/delivery" className={styles.link} target="_blank">
+              Варианты доставки
+            </Link>
           </div>
           <div className={styles.text}>Курьером до вашей двери</div>
-          <Link href="/info/delivery" className={styles.link} target="_blank">
-            Варианты доставки
-          </Link>
         </div>
       </div>
     </div>
